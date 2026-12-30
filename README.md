@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-  Backend &amp; offline-first systems, reverse engineering, and full-stack web apps.
+  Defense, fintech &amp; startups — backend, offline-first systems, and reverse engineering.
 </p>
 
 <p align="center">
