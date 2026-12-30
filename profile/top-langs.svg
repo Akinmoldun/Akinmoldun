@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="195" viewBox="0 0 380 195" fill="none" role="img" aria-labelledby="titleId descId">
   <title id="titleId">Languages Across Public Repos</title>
-  <desc id="descId">Weighted by size and repo count (code only): TypeScript 58.8%, JavaScript 10.1%, Java 7.6%, Rust 6.8%, Python 6.8%, Vue 4.7%, Go 3.9%, C 1.4%</desc>
+  <desc id="descId">Weighted by size and repo count (code only): TypeScript 58.8%, JavaScript 10.1%, Java 7.6%, Rust 6.8%, Python 6.7%, Vue 4.7%, Go 3.9%, C 1.4%</desc>
   <style>
     .header { font: 600 17px 'Segoe UI', Ubuntu, -apple-system, sans-serif; fill: #58A6FF; }
     .sub { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8B949E; }
@@ -17,11 +17,11 @@
     <rect x="24" y="64" width="332" height="8" rx="4" fill="#fff" />
   </mask>
   <g mask="url(#bar-mask)">
-    <rect x="24.0" y="64" width="195.2" height="8" fill="#3178c6" />
-    <rect x="219.2" y="64" width="33.4" height="8" fill="#f1e05a" />
-    <rect x="252.6" y="64" width="25.2" height="8" fill="#b07219" />
-    <rect x="277.8" y="64" width="22.6" height="8" fill="#dea584" />
-    <rect x="300.5" y="64" width="22.5" height="8" fill="#3572A5" />
+    <rect x="24.0" y="64" width="195.3" height="8" fill="#3178c6" />
+    <rect x="219.3" y="64" width="33.4" height="8" fill="#f1e05a" />
+    <rect x="252.7" y="64" width="25.2" height="8" fill="#b07219" />
+    <rect x="278.0" y="64" width="22.6" height="8" fill="#dea584" />
+    <rect x="300.6" y="64" width="22.3" height="8" fill="#3572A5" />
     <rect x="322.9" y="64" width="15.4" height="8" fill="#41b883" />
     <rect x="338.4" y="64" width="12.8" height="8" fill="#00ADD8" />
     <rect x="351.2" y="64" width="4.8" height="8" fill="#555555" />
@@ -46,7 +46,7 @@
     </g>
     <g transform="translate(178, 0)">
       <circle cx="5" cy="5" r="4.5" fill="#3572A5" />
-      <text x="16" y="9" class="lang">Python <tspan class="pct">6.8%</tspan></text>
+      <text x="16" y="9" class="lang">Python <tspan class="pct">6.7%</tspan></text>
     </g>
     <g transform="translate(178, 24)">
       <circle cx="5" cy="5" r="4.5" fill="#41b883" />

@@ -44,17 +44,6 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function formatDateShort(iso) {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return 'recently';
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
 async function ghFetch(url) {
   const headers = {
     'User-Agent': `${USERNAME}-profile-updater`,
@@ -77,6 +66,14 @@ async function fetchPublicRepos() {
   return repos.filter((r) => !r.fork && !r.private);
 }
 
+function shortenDesc(text, max = 92) {
+  const clean = String(text || '').trim().replace(/\s+/g, ' ');
+  if (!clean || clean.length <= max) return clean;
+  const sliced = clean.slice(0, max);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-]+$/, '')}…`;
+}
+
 function buildActiveSection(repos) {
   const cutoffMs = Date.now() - ACTIVE_DAYS * 24 * 60 * 60 * 1000;
 
@@ -95,7 +92,7 @@ function buildActiveSection(repos) {
   if (active.length === 0) {
     return [
       START_MARKER,
-      `<sub>No public repos updated in the last ${ACTIVE_DAYS} days. Browse <a href="https://github.com/${encodeURIComponent(USERNAME)}?tab=repositories">all repositories →</a></sub>`,
+      `No active public repos right now — browse [all repositories](https://github.com/${encodeURIComponent(USERNAME)}?tab=repositories).`,
       END_MARKER,
     ].join('\n');
   }
@@ -104,13 +101,11 @@ function buildActiveSection(repos) {
   for (const repo of active) {
     const safeName = escapeHtml(repo.name);
     const safeUrl = `https://github.com/${encodeURIComponent(USERNAME)}/${encodeURIComponent(repo.name)}`;
-    const safeDesc = repo.description ? ` — ${escapeHtml(repo.description.trim())}` : '';
+    const shortDesc = shortenDesc(repo.description);
+    const safeDesc = shortDesc ? ` — ${escapeHtml(shortDesc)}` : '';
     const langTag = repo.language ? ` \`${escapeHtml(repo.language)}\`` : '';
-    const pushed = formatDateShort(repo.pushed_at);
-    lines.push(`- **[${safeName}](${safeUrl})**${langTag}${safeDesc} *(updated ${pushed})*`);
+    lines.push(`- **[${safeName}](${safeUrl})**${langTag}${safeDesc}`);
   }
-  lines.push('');
-  lines.push(`<sub>Auto-updated from active public repos pushed in the last ${ACTIVE_DAYS} days. Tag a repo <code>done</code>, archive it, or delete it to remove it automatically.</sub>`);
   lines.push(END_MARKER);
   return lines.join('\n');
 }

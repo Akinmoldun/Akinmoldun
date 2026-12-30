@@ -7,6 +7,9 @@
   <meta name="description" content="Minimalist GitHub profile README and live GitHub-style preview for Akinmoladun Damilare (Akinmoldun)." />
   <meta property="og:title" content="Akinmoldun Profile README" />
   <meta property="og:description" content="Minimalist GitHub profile README and live GitHub-style preview for Akinmoladun Damilare (Akinmoldun)." />
+  <link rel="preload" as="image" href="./profile/header.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="./profile/stats.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="./profile/top-langs.svg" type="image/svg+xml" />
   <style>
     :root {
       --canvas: #0d1117;
@@ -16,11 +19,9 @@
       --fg: #e6edf3;
       --fg-muted: #8b949e;
       --accent: #58a6ff;
-      --accent-subtle: rgba(56, 139, 253, 0.12);
       --code-bg: rgba(110, 118, 129, 0.28);
       --btn-bg: #21262d;
       --btn-hover: #30363d;
-      --success: #3fb950;
     }
 
     [data-theme="light"] {
@@ -31,11 +32,9 @@
       --fg: #1f2328;
       --fg-muted: #656d76;
       --accent: #0969da;
-      --accent-subtle: rgba(9, 105, 218, 0.08);
       --code-bg: rgba(175, 184, 193, 0.24);
       --btn-bg: #f6f8fa;
       --btn-hover: #eaeef2;
-      --success: #1a7f37;
     }
 
     * { box-sizing: border-box; }
@@ -95,12 +94,10 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.12s ease;
     }
 
-    button:hover {
-      background: var(--btn-hover);
-    }
+    button:hover { background: var(--btn-hover); }
 
     button.primary {
       background: #238636;
@@ -108,9 +105,7 @@
       color: #ffffff;
     }
 
-    button.primary:hover {
-      background: #2ea043;
-    }
+    button.primary:hover { background: #2ea043; }
 
     .container {
       max-width: 960px;
@@ -165,11 +160,8 @@
       justify-content: space-between;
     }
 
-    .card-body {
-      padding: 32px;
-    }
+    .card-body { padding: 32px; }
 
-    /* GitHub Markdown styles */
     .markdown-body h1 {
       font-size: 28px;
       font-weight: 600;
@@ -181,7 +173,7 @@
     .markdown-body h3 {
       font-size: 18px;
       font-weight: 600;
-      margin: 26px 0 12px;
+      margin: 24px 0 12px;
     }
 
     .markdown-body h4 {
@@ -190,23 +182,19 @@
       margin: 0 0 8px;
     }
 
-    .markdown-body p {
-      margin: 0 0 12px;
-    }
+    .markdown-body p { margin: 0 0 12px; }
 
     .markdown-body ul {
       margin: 0 0 14px;
       padding-left: 22px;
     }
 
-    .markdown-body li {
-      margin-bottom: 6px;
-    }
+    .markdown-body li { margin-bottom: 6px; }
 
     .markdown-body hr {
       border: 0;
       border-top: 1px solid var(--border-muted);
-      margin: 26px 0;
+      margin: 24px 0;
     }
 
     .markdown-body a {
@@ -214,9 +202,7 @@
       text-decoration: none;
     }
 
-    .markdown-body a:hover {
-      text-decoration: underline;
-    }
+    .markdown-body a:hover { text-decoration: underline; }
 
     .markdown-body code {
       background: var(--code-bg);
@@ -224,13 +210,6 @@
       border-radius: 4px;
       font-size: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    .markdown-body blockquote {
-      margin: 16px 0;
-      padding: 4px 16px;
-      color: var(--fg-muted);
-      border-left: 3px solid var(--border);
     }
 
     .markdown-body table {
@@ -253,20 +232,25 @@
       font-weight: 600;
     }
 
-    .markdown-body td p:last-child {
-      margin-bottom: 0;
-    }
+    .markdown-body td p:last-child { margin-bottom: 0; }
 
     .markdown-body div[align="center"],
-    .markdown-body p[align="center"] {
-      text-align: center;
-    }
+    .markdown-body p[align="center"] { text-align: center; }
 
     .markdown-body img {
       max-width: 100%;
+      height: auto;
       vertical-align: middle;
       border-radius: 6px;
       margin: 4px;
+    }
+
+    /* Reserve exact aspect ratio for header banner to prevent layout shift */
+    .markdown-body img[src*="header.svg"] {
+      display: block;
+      width: 100%;
+      aspect-ratio: 840 / 148;
+      margin: 0 0 12px;
     }
 
     .markdown-body sub {
@@ -295,18 +279,12 @@
     }
 
     .notes-list li {
-      padding: 16px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--border-muted);
     }
 
-    .notes-list li:first-child {
-      padding-top: 0;
-    }
-
-    .notes-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .notes-list li:first-child { padding-top: 0; }
+    .notes-list li:last-child { border-bottom: none; padding-bottom: 0; }
 
     .notes-list strong {
       display: block;
@@ -324,6 +302,13 @@
 
     @media (max-width: 640px) {
       .card-body { padding: 20px; }
+      .markdown-body table,
+      .markdown-body tbody,
+      .markdown-body tr,
+      .markdown-body td {
+        display: block;
+        width: 100% !important;
+      }
     }
   </style>
 </head>
@@ -346,7 +331,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="preview" role="tab" type="button">Preview</button>
       <button class="tab" data-tab="raw" role="tab" type="button">Raw Markdown</button>
-      <button class="tab" data-tab="notes" role="tab" type="button">Why these changes</button>
+      <button class="tab" data-tab="notes" role="tab" type="button">Notes</button>
     </nav>
 
     <section id="panel-preview" class="card">
@@ -354,47 +339,39 @@
         <span>Akinmoldun / README.md</span>
         <span>Rendered preview</span>
       </div>
-      <div id="readme-html" class="card-body markdown-body">Loading README.md…</div>
+      <div id="readme-html" class="card-body markdown-body"><!-- SSR_README_HTML --></div>
     </section>
 
     <section id="panel-raw" class="card hidden">
       <div class="card-header">
         <span>README.md</span>
-        <span id="raw-meta">Markdown</span>
+        <span id="raw-meta"><!-- SSR_RAW_META --></span>
       </div>
-      <pre id="readme-raw" class="raw-pre">Loading…</pre>
+      <pre id="readme-raw" class="raw-pre"><!-- SSR_README_RAW --></pre>
     </section>
 
     <section id="panel-notes" class="card hidden">
       <div class="card-header">
-        <span>GitHub audit &amp; changes</span>
-        <span>Verified against api.github.com/users/Akinmoldun</span>
+        <span>Setup notes</span>
+        <span>Owner reference</span>
       </div>
       <div class="card-body">
         <ul class="notes-list">
           <li>
-            <strong>All 4 selected repos checked live &amp; linked</strong>
-            <p>Featured <code>LedgerX</code> (including live Swagger UI on Fly.io), <code>EdgeSync</code>, <code>archer-c7-teardown</code>, and <code>crackme</code> in a balanced 2×2 grid using details straight from each repo's real README and topics.</p>
+            <strong>Automatic updates (every 6 hours)</strong>
+            <p><code>scripts/update-profile.mjs</code> runs via <code>.github/workflows/grs.yml</code> to refresh <code>profile/top-langs.svg</code> (balanced by size and repo count, code only) and the <em>Currently Working On</em> list in <code>README.md</code> (up to 3 active public repos pushed in the last 30 days).</p>
           </li>
           <li>
-            <strong>Fixed the misleading 85.8% TypeScript card</strong>
-            <p>Your old <code>profile/top-langs.svg</code> was stale and byte-only. Refreshed it from all 15 public repos using balanced size &amp; count weighting (excluding HTML/CSS/config): TypeScript 59.3%, JavaScript 10.2%, Java 7.7%, Rust 6.9%, Python 5.9%, Vue 4.7%, Go 3.9%, C 1.5%. Updated <code>.github/workflows/grs.yml</code> with the exact same options plus <code>include_all_commits=true</code>.</p>
+            <strong>Removing a repo from Currently Working On</strong>
+            <p>Delete it, archive it, stop pushing for 30 days, or add the GitHub topic <code>done</code> (or <code>wip-hide</code>). It will disappear automatically on the next run.</p>
           </li>
           <li>
-            <strong>Custom local header banner</strong>
-            <p>Added <code>profile/header.svg</code> matching GitHub's native dark theme so the README has strong visual hierarchy without relying on a flaky external typing-SVG widget.</p>
+            <strong>Refreshing your stats card</strong>
+            <p>Once pushed to GitHub, trigger <em>Update Profile README</em> in the Actions tab once to regenerate <code>profile/stats.svg</code> with <code>include_all_commits=true</code> and <code>hide_rank=true</code>.</p>
           </li>
           <li>
-            <strong>Full stack &amp; Security/RE included verbatim</strong>
-            <p>Restored every language, frontend tool, backend/data tech, systems topic, reverse-engineering tool (Ghidra, IDA, Binary Ninja, x64dbg, GDB), analysis workflow, training (pwn.college, crackmes.one, LFD121), and DevOps tool you listed.</p>
-          </li>
-          <li>
-            <strong>Auto-updating "Currently Working On" &amp; Languages</strong>
-            <p><code>scripts/update-profile.mjs</code> runs every 6 hours via GitHub Actions (and manually anytime). New active repos you push appear automatically under <em>Currently Working On</em> (up to 3, last 30 days). Deleted, archived, inactive (30+ days), or repos tagged with topic <code>done</code> disappear automatically—while your curated <em>Selected Projects</em> grid stays locked.</p>
-          </li>
-          <li>
-            <strong>Small note on GitHub stats</strong>
-            <p><code>profile/stats.svg</code> keeps your last snapshot numbers (3 stars across <code>hubdex</code> and <code>Forge-Platform</code>, 227 commits last year) with the arbitrary C rank hidden. Once you push the updated <code>.github/workflows/grs.yml</code> and trigger the Action manually, GitHub will regenerate fresh commit totals using <code>include_all_commits=true</code>.</p>
+            <strong>Selected Projects</strong>
+            <p>Your 2×2 grid (<code>LedgerX</code>, <code>EdgeSync</code>, <code>archer-c7-teardown</code>, <code>crackme</code>) stays locked and is never overwritten by the updater.</p>
           </li>
         </ul>
       </div>
@@ -402,31 +379,20 @@
   </main>
 
   <script>
-    let rawMarkdown = '';
+    const tabs = document.querySelectorAll('.tab');
+    const panels = {
+      preview: document.getElementById('panel-preview'),
+      raw: document.getElementById('panel-raw'),
+      notes: document.getElementById('panel-notes'),
+    };
 
-    async function loadReadme() {
-      try {
-        const res = await fetch('/api/readme');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        rawMarkdown = data.raw || '';
-        document.getElementById('readme-html').innerHTML = data.html || '';
-        document.getElementById('readme-raw').textContent = rawMarkdown;
-        const lines = rawMarkdown.split('\n').length;
-        document.getElementById('raw-meta').textContent = `${lines} lines · Markdown`;
-      } catch (err) {
-        document.getElementById('readme-html').textContent = 'Could not load README.md.';
-        document.getElementById('readme-raw').textContent = 'Could not load README.md.';
-      }
-    }
-
-    document.querySelectorAll('.tab').forEach((btn) => {
+    tabs.forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        tabs.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const target = btn.dataset.tab;
-        ['preview', 'raw', 'notes'].forEach((name) => {
-          document.getElementById('panel-' + name).classList.toggle('hidden', name !== target);
+        Object.entries(panels).forEach(([name, el]) => {
+          el.classList.toggle('hidden', name !== target);
         });
       });
     });
@@ -441,24 +407,21 @@
 
     const copyBtn = document.getElementById('copyBtn');
     copyBtn.addEventListener('click', async () => {
-      if (!rawMarkdown) return;
+      const text = document.getElementById('readme-raw').textContent || '';
+      if (!text) return;
       try {
-        await navigator.clipboard.writeText(rawMarkdown);
-        copyBtn.textContent = 'Copied';
-        setTimeout(() => { copyBtn.textContent = 'Copy README.md'; }, 1800);
+        await navigator.clipboard.writeText(text);
       } catch {
         const ta = document.createElement('textarea');
-        ta.value = rawMarkdown;
+        ta.value = text;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        copyBtn.textContent = 'Copied';
-        setTimeout(() => { copyBtn.textContent = 'Copy README.md'; }, 1800);
       }
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = 'Copy README.md'; }, 1600);
     });
-
-    loadReadme();
   </script>
 </body>
 </html>
