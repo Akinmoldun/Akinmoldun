@@ -389,6 +389,10 @@
             <p>Restored every language, frontend tool, backend/data tech, systems topic, reverse-engineering tool (Ghidra, IDA, Binary Ninja, x64dbg, GDB), analysis workflow, training (pwn.college, crackmes.one, LFD121), and DevOps tool you listed.</p>
           </li>
           <li>
+            <strong>Auto-updating "Currently Working On" &amp; Languages</strong>
+            <p><code>scripts/update-profile.mjs</code> runs every 6 hours via GitHub Actions (and manually anytime). New active repos you push appear automatically under <em>Currently Working On</em> (up to 3, last 30 days). Deleted, archived, inactive (30+ days), or repos tagged with topic <code>done</code> disappear automatically—while your curated <em>Selected Projects</em> grid stays locked.</p>
+          </li>
+          <li>
             <strong>Small note on GitHub stats</strong>
             <p><code>profile/stats.svg</code> keeps your last snapshot numbers (3 stars across <code>hubdex</code> and <code>Forge-Platform</code>, 227 commits last year) with the arbitrary C rank hidden. Once you push the updated <code>.github/workflows/grs.yml</code> and trigger the Action manually, GitHub will regenerate fresh commit totals using <code>include_all_commits=true</code>.</p>
           </li>

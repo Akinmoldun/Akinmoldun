@@ -52,6 +52,18 @@
 
 ---
 
+### Currently Working On
+
+<!-- CURRENTLY_WORKING:START -->
+- **[binary-triage](https://github.com/Akinmoldun/binary-triage)** `Python` — Static triage tool for PE (EXE) and ELF binaries. *(updated Dec 30, 2026)*
+- **[snatcher-sega-cd-save-format](https://github.com/Akinmoldun/snatcher-sega-cd-save-format)** `Python` — Reverse-engineered parser, packer, diff, and inspection tools for Snatcher (Sega CD) backup-RAM (.brm) save files, with byte-identical round-trip tests and analysis notes. *(updated Dec 30, 2026)*
+- **[archer-c7-teardown](https://github.com/Akinmoldun/archer-c7-teardown)** `Java` — Static teardown of TP-Link Archer C7 (US) V5.8 firmware 1.3.1 Build 20260821: unpacking, boot chain, attack surface, Ghidra analysis of tmpServer, and writeup. *(updated Dec 30, 2026)*
+
+<sub>Auto-updated from active public repos pushed in the last 30 days. Tag a repo <code>done</code>, archive it, or delete it to remove it automatically.</sub>
+<!-- CURRENTLY_WORKING:END -->
+
+---
+
 ### Technical Stack
 
 | Domain | Technologies & Focus |
@@ -80,5 +92,5 @@
 </div>
 
 <p align="center">
-  <sub>Language breakdown is weighted by size and repo count across public code repos (HTML/CSS/config excluded). Auto-updated daily via GitHub Actions.</sub>
+  <sub>Language breakdown is weighted by size and repo count across public code repos (HTML/CSS/config excluded). Auto-updated every 6 hours via GitHub Actions.</sub>
 </p>
