@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akinmoldun Profile README</title>
+  <meta name="description" content="Minimalist GitHub profile README and live GitHub-style preview for Akinmoladun Damilare (Akinmoldun)." />
+  <meta property="og:title" content="Akinmoldun Profile README" />
+  <meta property="og:description" content="Minimalist GitHub profile README and live GitHub-style preview for Akinmoladun Damilare (Akinmoldun)." />
+  <style>
+    :root {
+      --canvas: #0d1117;
+      --canvas-subtle: #161b22;
+      --border: #30363d;
+      --border-muted: #21262d;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-subtle: rgba(56, 139, 253, 0.12);
+      --code-bg: rgba(110, 118, 129, 0.28);
+      --btn-bg: #21262d;
+      --btn-hover: #30363d;
+      --success: #3fb950;
+    }
+
+    [data-theme="light"] {
+      --canvas: #ffffff;
+      --canvas-subtle: #f6f8fa;
+      --border: #d0d7de;
+      --border-muted: #d8dee4;
+      --fg: #1f2328;
+      --fg-muted: #656d76;
+      --accent: #0969da;
+      --accent-subtle: rgba(9, 105, 218, 0.08);
+      --code-bg: rgba(175, 184, 193, 0.24);
+      --btn-bg: #f6f8fa;
+      --btn-hover: #eaeef2;
+      --success: #1a7f37;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--canvas-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .repo-path {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--fg-muted);
+    }
+
+    .repo-path strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--fg);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+    }
+
+    button.primary {
+      background: #238636;
+      border-color: rgba(240, 246, 252, 0.1);
+      color: #ffffff;
+    }
+
+    button.primary:hover {
+      background: #2ea043;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 10px 14px;
+      color: var(--fg-muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .tab:hover {
+      background: transparent;
+      color: var(--fg);
+    }
+
+    .tab.active {
+      color: var(--fg);
+      border-bottom-color: #f78166;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--canvas-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-body {
+      padding: 32px;
+    }
+
+    /* GitHub Markdown styles */
+    .markdown-body h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-muted);
+    }
+
+    .markdown-body h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 24px 0 12px;
+    }
+
+    .markdown-body p {
+      margin: 0 0 14px;
+    }
+
+    .markdown-body hr {
+      border: 0;
+      border-top: 1px solid var(--border-muted);
+      margin: 24px 0;
+    }
+
+    .markdown-body a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .markdown-body a:hover {
+      text-decoration: underline;
+    }
+
+    .markdown-body code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .markdown-body blockquote {
+      margin: 16px 0;
+      padding: 4px 16px;
+      color: var(--fg-muted);
+      border-left: 3px solid var(--border);
+    }
+
+    .markdown-body table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0 16px;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .markdown-body th {
+      background: var(--canvas-subtle);
+      font-weight: 600;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      vertical-align: middle;
+      border-radius: 6px;
+      margin: 4px 8px 4px 0;
+    }
+
+    .markdown-body sub {
+      color: var(--fg-muted);
+      font-size: 12px;
+    }
+
+    .raw-pre {
+      margin: 0;
+      padding: 20px 24px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--fg);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .notes-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .notes-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-muted);
+    }
+
+    .notes-list li:first-child {
+      padding-top: 0;
+    }
+
+    .notes-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .notes-list strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .notes-list p {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 14px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 640px) {
+      .card-body { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="repo-path">
+        <span>Akinmoldun</span>
+        <span>/</span>
+        <strong>README.md</strong>
+      </div>
+      <div class="actions">
+        <button id="themeBtn" type="button">Light mode</button>
+        <button id="copyBtn" class="primary" type="button">Copy README.md</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="preview" role="tab" type="button">Preview</button>
+      <button class="tab" data-tab="raw" role="tab" type="button">Raw Markdown</button>
+      <button class="tab" data-tab="notes" role="tab" type="button">Why these changes</button>
+    </nav>
+
+    <section id="panel-preview" class="card">
+      <div class="card-header">
+        <span>Akinmoldun / README.md</span>
+        <span>Rendered preview</span>
+      </div>
+      <div id="readme-html" class="card-body markdown-body">Loading README.md…</div>
+    </section>
+
+    <section id="panel-raw" class="card hidden">
+      <div class="card-header">
+        <span>README.md</span>
+        <span id="raw-meta">Markdown</span>
+      </div>
+      <pre id="readme-raw" class="raw-pre">Loading…</pre>
+    </section>
+
+    <section id="panel-notes" class="card hidden">
+      <div class="card-header">
+        <span>Research summary</span>
+        <span>r/cscareerquestions &amp; r/github consensus</span>
+      </div>
+      <div class="card-body">
+        <ul class="notes-list">
+          <li>
+            <strong>Dropped the typing SVG banner &amp; badge wall</strong>
+            <p>Hiring managers and senior engineers consistently flag animated headers, walls of skill icons, and streak counters as visual noise. Replaced with a crisp 2-line positioning intro.</p>
+          </li>
+          <li>
+            <strong>Split "Daily" stack from "Exploring"</strong>
+            <p>Your old README listed 24 tools equally (including Rust, Kubernetes, Terraform), while your GitHub language breakdown is ~86% TypeScript plus Java, Go, CSS, JS, and HTML. Separating daily tools from tools you are exploring builds credibility immediately.</p>
+          </li>
+          <li>
+            <strong>Grounded project descriptions (no hype words)</strong>
+            <p>Trimmed phrases like "enterprise-grade... massive concurrency" and highlighted real engineering details from LedgerX (idempotent transfers, ordered row locks, outbox pattern, Flyway, Testcontainers), EdgeSync (encrypted SQLite, Ed25519, vector clocks), and Relay.</p>
+          </li>
+          <li>
+            <strong>Fixed your local GitHub Actions cards</strong>
+            <p>Your repo runs <code>.github/workflows/grs.yml</code> daily to generate <code>./profile/stats.svg</code> and <code>./profile/top-langs.svg</code>, but the old README bypassed them for third-party endpoints. Now it renders your own repo-hosted SVGs with <code>hide_rank=true</code> so there is no arbitrary "C" rank badge.</p>
+          </li>
+          <li>
+            <strong>Next high-leverage move on GitHub</strong>
+            <p>Pin LedgerX, EdgeSync, and Relay on your profile and make sure each repo has a strong README with architecture notes, screenshots or diagrams, and test/run instructions. Recruiters read pinned repos more than profile widgets.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let rawMarkdown = '';
+
+    async function loadReadme() {
+      try {
+        const res = await fetch('/api/readme');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        rawMarkdown = data.raw || '';
+        document.getElementById('readme-html').innerHTML = data.html || '';
+        document.getElementById('readme-raw').textContent = rawMarkdown;
+        const lines = rawMarkdown.split('\n').length;
+        document.getElementById('raw-meta').textContent = `${lines} lines · Markdown`;
+      } catch (err) {
+        document.getElementById('readme-html').textContent = 'Could not load README.md.';
+        document.getElementById('readme-raw').textContent = 'Could not load README.md.';
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        ['preview', 'raw', 'notes'].forEach((name) => {
+          document.getElementById('panel-' + name).classList.toggle('hidden', name !== target);
+        });
+      });
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') !== 'light';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? 'Dark mode' : 'Light mode';
+    });
+
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async () => {
+      if (!rawMarkdown) return;
+      try {
+        await navigator.clipboard.writeText(rawMarkdown);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy README.md'; }, 1800);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = rawMarkdown;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy README.md'; }, 1800);
+      }
+    });
+
+    loadReadme();
+  </script>
+</body>
+</html>
