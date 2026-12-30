@@ -1,49 +1,84 @@
-# Akinmoladun Damilare
+<div align="center">
+  <img src="./profile/header.svg" alt="Akinmoladun Damilare — Backend & Distributed Systems, Reverse Engineering, Full-Stack Web" width="100%" />
+</div>
 
-Software engineer building backend systems, offline-first architectures, and full-stack web apps.
-Currently focused on distributed reliability, fintech ledgers, and real-time collaborative tooling.
+<p align="center">
+  I build reliable backend and offline-first systems, reverse-engineer firmware and native binaries, and ship full-stack web apps.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Akinmoldun?tab=repositories">Repositories</a> ·
+  <a href="https://ledgerx.fly.dev/swagger-ui.html">LedgerX Live API</a> ·
+  <a href="https://dev.to/akinmoldun">DEV Community</a> ·
+  <a href="https://x.com/Akimubyte">X / Twitter</a>
+</p>
 
 ---
 
 ### Selected Projects
 
-**LedgerX** — Double-entry payment ledger API  
-`Java 21` · `Spring Boot` · `PostgreSQL` · `Kafka` · `Flyway` · `Testcontainers`  
-Built for safe money movement with idempotent transfers, ordered row locks, append-only ledger entries, transactional outbox publishing to Kafka, and balance reconciliation.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Akinmoldun/LedgerX">LedgerX</a></h4>
+      <p>Double-entry financial ledger API built for crash-safe money movement: idempotent transfers, ordered row locks (<code>SKIP LOCKED</code>), transactional outbox to Kafka, append-only history, and automated balance reconciliation.</p>
+      <p><code>Java 21</code> · <code>Spring Boot</code> · <code>PostgreSQL</code> · <code>Kafka</code> · <code>Flyway</code> · <code>Testcontainers</code></p>
+      <p><a href="https://ledgerx.fly.dev/swagger-ui.html">Live Swagger UI →</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Akinmoldun/EdgeSync">EdgeSync</a></h4>
+      <p>Offline-first sync engine for DDIL networks. Pairs a Rust edge client (encrypted SQLite via SQLCipher, Ed25519 signed events) with a Go sync server using vector clocks for conflict detection across partitions.</p>
+      <p><code>Rust</code> · <code>Go</code> · <code>PostgreSQL</code> · <code>SQLCipher</code> · <code>mTLS</code> · <code>Ed25519</code></p>
+      <p><a href="https://github.com/Akinmoldun/EdgeSync">View repository →</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Akinmoldun/archer-c7-teardown">archer-c7-teardown</a></h4>
+      <p>Static teardown of TP-Link Archer C7 (US) V5.8 firmware (1.3.1 Build 20260821, Qualcomm QCA9563 MIPS32r2): unpacking, boot chain mapping, attack surface review, Ghidra analysis of <code>tmpServer</code>, and writeup.</p>
+      <p><code>MIPS32r2</code> · <code>Ghidra</code> · <code>Embedded Linux</code> · <code>Firmware Analysis</code></p>
+      <p><a href="https://github.com/Akinmoldun/archer-c7-teardown">Read teardown →</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Akinmoldun/crackme">crackme</a></h4>
+      <p>Five-level C reverse-engineering ladder progressing from plaintext strings and XOR decoding to username-based keygens, <code>ptrace</code> anti-debugging bypasses, and a mini bytecode VM—with source, binaries, and writeups.</p>
+      <p><code>C</code> · <code>x86-64 ELF</code> · <code>GDB</code> · <code>objdump</code> · <code>Python</code></p>
+      <p><a href="https://github.com/Akinmoldun/crackme">Explore ladder →</a></p>
+    </td>
+  </tr>
+</table>
 
-**EdgeSync** — Offline-first sync engine for DDIL environments  
-`Rust` · `Go` · `SQLite` · `Ed25519`  
-Designed for denied, disrupted, intermittent, and limited networks. Pairs a Rust edge client (encrypted SQLite and signed events) with a Go sync server using vector clocks for conflict detection.
-
-**Relay** *(in progress)* — Multi-tenant incident management SaaS  
-`TypeScript` · `Next.js` · `Go` · `Redis` · `PostgreSQL`  
-Real-time WebSocket presence, CRDT-backed post-mortem notes, Postgres row-level security, and Stripe billing.
-
-> Browse source code and active work on [github.com/Akinmoldun](https://github.com/Akinmoldun?tab=repositories).
+<sub>Also on GitHub: <a href="https://github.com/Akinmoldun/snatcher-sega-cd-save-format">snatcher-sega-cd-save-format</a> (Python save parser &amp; packer), <a href="https://github.com/Akinmoldun/Forge-Platform">Forge-Platform</a>, <a href="https://github.com/Akinmoldun/SolarScope">SolarScope</a>, and <a href="https://github.com/Akinmoldun?tab=repositories">more →</a></sub>
 
 ---
 
-### Stack
+### Technical Stack
 
-| Area | Tools |
+| Domain | Technologies & Focus |
 | :--- | :--- |
-| **Daily** | TypeScript, Java, Go, Python, SQL |
-| **Backend & Data** | Spring Boot, PostgreSQL, Redis, Kafka, SQLite, Node.js |
-| **Frontend** | React, Next.js, Tailwind CSS |
-| **Infra** | Docker, GitHub Actions, Linux, Git |
-| **Exploring** | Rust, Kubernetes, Terraform, AWS |
+| **Languages** | TypeScript, JavaScript, Python, Rust, Java, Go, C, C++, C#, PHP, SQL, Assembly |
+| **Frontend** | React, Next.js, Vue 3, Three.js, Tailwind CSS, shadcn/ui, HTML, CSS, UI/UX design |
+| **Backend & Data** | Convex, Flask, REST APIs, WebSockets, PostgreSQL, SQLite, Redis, Stripe |
+| **Systems** | Offline-first sync, conflict handling with vector clocks, embedded Linux basics |
+| **DevOps & Tools** | Git, GitHub, Docker, Vercel, Linux |
+
+---
+
+### Security & Reverse Engineering
+
+- **Reverse Engineering:** Ghidra, IDA, Binary Ninja, x64dbg, GDB
+- **Analysis:** Procmon, Wireshark, malware analysis in isolated VMs
+- **Practice & Training:** pwn.college, crackmes.one, five-level C [crackme](https://github.com/Akinmoldun/crackme) ladder, Secure Software Development (LFD121)
 
 ---
 
 ### GitHub Activity
 
-<p align="left">
-  <img src="./profile/stats.svg" alt="Akinmoladun Damilare's GitHub Stats" height="160" />
-  <img src="./profile/top-langs.svg" alt="Most Used Languages" height="160" />
+<div align="center">
+  <img src="./profile/stats.svg" alt="Akinmoladun Damilare's GitHub Stats" height="170" />
+  <img src="./profile/top-langs.svg" alt="Languages Across Public Repos" height="170" />
+</div>
+
+<p align="center">
+  <sub>Language breakdown is weighted by size and repo count across public code repos (HTML/CSS/config excluded). Auto-updated daily via GitHub Actions.</sub>
 </p>
-
-<sub>Cards auto-update daily via GitHub Actions.</sub>
-
----
-
-[GitHub](https://github.com/Akinmoldun) · [DEV Community](https://dev.to/akinmoldun) · [X / Twitter](https://x.com/Akimubyte)

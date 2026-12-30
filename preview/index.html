@@ -181,17 +181,32 @@
     .markdown-body h3 {
       font-size: 18px;
       font-weight: 600;
-      margin: 24px 0 12px;
+      margin: 26px 0 12px;
+    }
+
+    .markdown-body h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 8px;
     }
 
     .markdown-body p {
+      margin: 0 0 12px;
+    }
+
+    .markdown-body ul {
       margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    .markdown-body li {
+      margin-bottom: 6px;
     }
 
     .markdown-body hr {
       border: 0;
       border-top: 1px solid var(--border-muted);
-      margin: 24px 0;
+      margin: 26px 0;
     }
 
     .markdown-body a {
@@ -207,7 +222,7 @@
       background: var(--code-bg);
       padding: 2px 6px;
       border-radius: 4px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
@@ -221,17 +236,16 @@
     .markdown-body table {
       border-collapse: collapse;
       width: 100%;
-      margin: 12px 0 16px;
-      display: block;
-      overflow-x: auto;
+      margin: 12px 0 14px;
     }
 
     .markdown-body th,
     .markdown-body td {
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 12px 16px;
       text-align: left;
       font-size: 14px;
+      vertical-align: top;
     }
 
     .markdown-body th {
@@ -239,16 +253,27 @@
       font-weight: 600;
     }
 
+    .markdown-body td p:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body div[align="center"],
+    .markdown-body p[align="center"] {
+      text-align: center;
+    }
+
     .markdown-body img {
       max-width: 100%;
       vertical-align: middle;
       border-radius: 6px;
-      margin: 4px 8px 4px 0;
+      margin: 4px;
     }
 
     .markdown-body sub {
       color: var(--fg-muted);
       font-size: 12px;
+      display: inline-block;
+      margin-top: 4px;
     }
 
     .raw-pre {
@@ -342,30 +367,30 @@
 
     <section id="panel-notes" class="card hidden">
       <div class="card-header">
-        <span>Research summary</span>
-        <span>r/cscareerquestions &amp; r/github consensus</span>
+        <span>GitHub audit &amp; changes</span>
+        <span>Verified against api.github.com/users/Akinmoldun</span>
       </div>
       <div class="card-body">
         <ul class="notes-list">
           <li>
-            <strong>Dropped the typing SVG banner &amp; badge wall</strong>
-            <p>Hiring managers and senior engineers consistently flag animated headers, walls of skill icons, and streak counters as visual noise. Replaced with a crisp 2-line positioning intro.</p>
+            <strong>All 4 selected repos checked live &amp; linked</strong>
+            <p>Featured <code>LedgerX</code> (including live Swagger UI on Fly.io), <code>EdgeSync</code>, <code>archer-c7-teardown</code>, and <code>crackme</code> in a balanced 2×2 grid using details straight from each repo's real README and topics.</p>
           </li>
           <li>
-            <strong>Split "Daily" stack from "Exploring"</strong>
-            <p>Your old README listed 24 tools equally (including Rust, Kubernetes, Terraform), while your GitHub language breakdown is ~86% TypeScript plus Java, Go, CSS, JS, and HTML. Separating daily tools from tools you are exploring builds credibility immediately.</p>
+            <strong>Fixed the misleading 85.8% TypeScript card</strong>
+            <p>Your old <code>profile/top-langs.svg</code> was stale and byte-only. Refreshed it from all 15 public repos using balanced size &amp; count weighting (excluding HTML/CSS/config): TypeScript 59.3%, JavaScript 10.2%, Java 7.7%, Rust 6.9%, Python 5.9%, Vue 4.7%, Go 3.9%, C 1.5%. Updated <code>.github/workflows/grs.yml</code> with the exact same options plus <code>include_all_commits=true</code>.</p>
           </li>
           <li>
-            <strong>Grounded project descriptions (no hype words)</strong>
-            <p>Trimmed phrases like "enterprise-grade... massive concurrency" and highlighted real engineering details from LedgerX (idempotent transfers, ordered row locks, outbox pattern, Flyway, Testcontainers), EdgeSync (encrypted SQLite, Ed25519, vector clocks), and Relay.</p>
+            <strong>Custom local header banner</strong>
+            <p>Added <code>profile/header.svg</code> matching GitHub's native dark theme so the README has strong visual hierarchy without relying on a flaky external typing-SVG widget.</p>
           </li>
           <li>
-            <strong>Fixed your local GitHub Actions cards</strong>
-            <p>Your repo runs <code>.github/workflows/grs.yml</code> daily to generate <code>./profile/stats.svg</code> and <code>./profile/top-langs.svg</code>, but the old README bypassed them for third-party endpoints. Now it renders your own repo-hosted SVGs with <code>hide_rank=true</code> so there is no arbitrary "C" rank badge.</p>
+            <strong>Full stack &amp; Security/RE included verbatim</strong>
+            <p>Restored every language, frontend tool, backend/data tech, systems topic, reverse-engineering tool (Ghidra, IDA, Binary Ninja, x64dbg, GDB), analysis workflow, training (pwn.college, crackmes.one, LFD121), and DevOps tool you listed.</p>
           </li>
           <li>
-            <strong>Next high-leverage move on GitHub</strong>
-            <p>Pin LedgerX, EdgeSync, and Relay on your profile and make sure each repo has a strong README with architecture notes, screenshots or diagrams, and test/run instructions. Recruiters read pinned repos more than profile widgets.</p>
+            <strong>Small note on GitHub stats</strong>
+            <p><code>profile/stats.svg</code> keeps your last snapshot numbers (3 stars across <code>hubdex</code> and <code>Forge-Platform</code>, 227 commits last year) with the arbitrary C rank hidden. Once you push the updated <code>.github/workflows/grs.yml</code> and trigger the Action manually, GitHub will regenerate fresh commit totals using <code>include_all_commits=true</code>.</p>
           </li>
         </ul>
       </div>
