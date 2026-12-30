@@ -321,6 +321,7 @@
         <strong>README.md</strong>
       </div>
       <div class="actions">
+        <button id="syncBtn" type="button">Sync GitHub</button>
         <button id="themeBtn" type="button">Light mode</button>
         <button id="copyBtn" class="primary" type="button">Copy README.md</button>
       </div>
@@ -358,8 +359,8 @@
       <div class="card-body">
         <ul class="notes-list">
           <li>
-            <strong>Automatic updates (every 6 hours)</strong>
-            <p><code>scripts/update-profile.mjs</code> runs via <code>.github/workflows/grs.yml</code> to refresh <code>profile/top-langs.svg</code> (balanced by size and repo count, code only) and the <em>Currently Working On</em> list in <code>README.md</code> (up to 3 active public repos pushed in the last 30 days).</p>
+            <strong>Automatic updates (every 15 minutes)</strong>
+            <p><code>scripts/update-profile.mjs</code> runs via <code>.github/workflows/grs.yml</code> to refresh <code>profile/top-langs.svg</code> (balanced by size and repo count, code only) and the <em>Currently Working On</em> list in <code>README.md</code> (up to 3 active public repos pushed in the last 30 days). In this preview, click <em>Sync GitHub</em> to pull new repos immediately.</p>
           </li>
           <li>
             <strong>Removing a repo from Currently Working On</strong>
@@ -421,6 +422,30 @@
       }
       copyBtn.textContent = 'Copied';
       setTimeout(() => { copyBtn.textContent = 'Copy README.md'; }, 1600);
+    });
+
+    const syncBtn = document.getElementById('syncBtn');
+    syncBtn.addEventListener('click', async () => {
+      syncBtn.disabled = true;
+      syncBtn.textContent = 'Syncing…';
+      try {
+        const res = await fetch('/api/sync', { method: 'POST' });
+        if (!res.ok) throw new Error('Sync failed');
+        const data = await res.json();
+        const htmlEl = document.getElementById('readme-html');
+        htmlEl.innerHTML = data.html || '';
+        document.getElementById('readme-raw').textContent = data.raw || '';
+        document.getElementById('raw-meta').textContent = `${data.lineCount} lines · Markdown`;
+        // Bust browser cache on top-langs.svg so updated percentages display right away
+        const langImg = htmlEl.querySelector('img[src*="top-langs.svg"]');
+        if (langImg) langImg.src = `./profile/top-langs.svg?v=${data.syncedAt}`;
+        syncBtn.textContent = 'Synced';
+      } catch {
+        syncBtn.textContent = 'Sync failed';
+      } finally {
+        syncBtn.disabled = false;
+        setTimeout(() => { syncBtn.textContent = 'Sync GitHub'; }, 1800);
+      }
     });
   </script>
 </body>

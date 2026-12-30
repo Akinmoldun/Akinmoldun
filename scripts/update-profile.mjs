@@ -195,9 +195,16 @@ ${renderCol(col2, 178)}
 `;
 }
 
-async function main() {
+export async function updateProfile({ lastSignature = null } = {}) {
   const repos = await fetchPublicRepos();
-  console.log(`Fetched ${repos.length} public non-fork repos for ${USERNAME}`);
+  const signature = repos
+    .map((r) => `${r.name}:${r.pushed_at}:${r.archived}:${r.description || ''}:${r.language || ''}:${(r.topics || []).join(',')}`)
+    .sort()
+    .join('|');
+
+  if (lastSignature && signature === lastSignature) {
+    return { changed: false, signature, repoCount: repos.length };
+  }
 
   // 1. Update README.md active repos block
   const readmePath = path.join(ROOT, 'README.md');
@@ -211,17 +218,35 @@ async function main() {
   const block = buildActiveSection(repos);
   const updatedReadme =
     readme.slice(0, startIdx) + block + readme.slice(endIdx + END_MARKER.length);
-  await fs.writeFile(readmePath, updatedReadme, 'utf-8');
-  console.log('Updated README.md CURRENTLY_WORKING section');
+  if (updatedReadme !== readme) {
+    await fs.writeFile(readmePath, updatedReadme, 'utf-8');
+  }
 
   // 2. Regenerate profile/top-langs.svg
   const topLangs = await computeTopLanguages(repos);
   const svgPath = path.join(ROOT, 'profile', 'top-langs.svg');
   await fs.writeFile(svgPath, renderTopLangsSvg(topLangs), 'utf-8');
-  console.log('Updated profile/top-langs.svg:', topLangs.map((l) => `${l.lang} ${l.pct.toFixed(1)}%`).join(', '));
+
+  return {
+    changed: true,
+    signature,
+    repoCount: repos.length,
+    topLangs: topLangs.map((l) => `${l.lang} ${l.pct.toFixed(1)}%`),
+  };
 }
 
-main().catch((err) => {
-  console.error('Profile update failed:', err.message);
-  process.exit(1);
-});
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+if (isMain) {
+  updateProfile()
+    .then((res) => {
+      console.log(`Fetched ${res.repoCount} public non-fork repos for ${USERNAME}`);
+      console.log('Updated README.md CURRENTLY_WORKING section');
+      if (res.topLangs) {
+        console.log('Updated profile/top-langs.svg:', res.topLangs.join(', '));
+      }
+    })
+    .catch((err) => {
+      console.error('Profile update failed:', err.message);
+      process.exit(1);
+    });
+}

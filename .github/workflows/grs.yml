@@ -2,8 +2,8 @@ name: Update Profile README
 
 on:
   schedule:
-    - cron: "0 */6 * * *" # Runs every 6 hours
-  workflow_dispatch: # Allows manual trigger anytime
+    - cron: "*/15 * * * *" # Checks every 15 minutes
+  workflow_dispatch: # Allows instant manual trigger anytime
 
 permissions:
   contents: write

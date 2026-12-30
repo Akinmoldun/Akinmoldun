@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
+import { updateProfile } from './scripts/update-profile.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,12 +45,38 @@ const indexPath = path.join(__dirname, 'preview', 'index.html');
 let readmeCache = { mtimeMs: 0, raw: '', html: '', lineCount: 0 };
 let templateCache = { mtimeMs: 0, content: '' };
 
+const SYNC_INTERVAL_MS = 5 * 60 * 1000;
+let lastSyncAt = 0;
+let lastSignature = null;
+let syncInFlight = null;
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+async function runSync({ force = false } = {}) {
+  if (syncInFlight) return syncInFlight;
+  if (!force && Date.now() - lastSyncAt < SYNC_INTERVAL_MS) {
+    return { skipped: true };
+  }
+  lastSyncAt = Date.now();
+  syncInFlight = updateProfile({ lastSignature: force ? null : lastSignature })
+    .then((res) => {
+      if (res?.signature) lastSignature = res.signature;
+      return res;
+    })
+    .catch((err) => {
+      console.warn('GitHub sync skipped:', err.message);
+      return { error: err.message };
+    })
+    .finally(() => {
+      syncInFlight = null;
+    });
+  return syncInFlight;
 }
 
 async function getReadmeData() {
@@ -77,11 +104,11 @@ async function getTemplate() {
   return templateCache.content;
 }
 
-// Serve profile SVG assets with caching for instant loads
+// Serve profile SVG assets with short cache so live sync updates appear promptly
 app.use(
   '/profile',
   express.static(path.join(__dirname, 'profile'), {
-    maxAge: '1h',
+    maxAge: '1m',
     etag: true,
   })
 );
@@ -96,9 +123,25 @@ app.get('/api/readme', async (_req, res) => {
   }
 });
 
+app.post('/api/sync', async (_req, res) => {
+  try {
+    const result = await runSync({ force: true });
+    if (result?.error) {
+      return res.status(502).json({ error: result.error });
+    }
+    const { raw, html, lineCount } = await getReadmeData();
+    res.json({ raw, html, lineCount, changed: Boolean(result?.changed), syncedAt: Date.now() });
+  } catch (err) {
+    console.error('Manual sync failed:', err);
+    res.status(500).json({ error: 'Sync failed' });
+  }
+});
+
 // Server-side render README directly into the initial HTML for instant paint
 app.use(async (_req, res) => {
   try {
+    // Kick off background sync without blocking the initial page response
+    runSync({ force: false });
     const [template, data] = await Promise.all([getTemplate(), getReadmeData()]);
     const rendered = template
       .replace('<!-- SSR_README_HTML -->', data.html)
