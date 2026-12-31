@@ -40,24 +40,24 @@
       <p><a href="https://github.com/Akinmoldun/archer-c7-teardown">Writeup →</a></p>
     </td>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/Akinmoldun/crackme">crackme</a></h4>
-      <p>Five-level C reverse-engineering ladder: strings, XOR, keygens, <code>ptrace</code> anti-debug, and a bytecode VM.</p>
-      <p><code>C</code> · <code>x86-64</code> · <code>GDB</code> · <code>Python</code></p>
-      <p><a href="https://github.com/Akinmoldun/crackme">Explore ladder →</a></p>
+      <h4><a href="https://github.com/Akinmoldun/matching-engine">matching-engine</a></h4>
+      <p>Price-time priority limit order book in C++ with benchmarks, correctness tests, and integer minor units for money.</p>
+      <p><code>C++</code> · <code>CMake</code> · <code>LOB</code> · <code>Benchmarks</code></p>
+      <p><a href="https://github.com/Akinmoldun/matching-engine">Repository →</a></p>
     </td>
   </tr>
 </table>
 
-<sub>More: <a href="https://github.com/Akinmoldun/snatcher-sega-cd-save-format">snatcher-sega-cd-save-format</a> · <a href="https://github.com/Akinmoldun/Forge-Platform">Forge-Platform</a> · <a href="https://github.com/Akinmoldun/SolarScope">SolarScope</a> · <a href="https://github.com/Akinmoldun?tab=repositories">All repos →</a></sub>
+<sub>More: <a href="https://github.com/Akinmoldun/drone-sim">drone-sim</a> · <a href="https://github.com/Akinmoldun/crackme">crackme</a> · <a href="https://github.com/Akinmoldun/snatcher-sega-cd-save-format">snatcher-sega-cd-save-format</a> · <a href="https://github.com/Akinmoldun/Forge-Platform">Forge-Platform</a> · <a href="https://github.com/Akinmoldun?tab=repositories">All repos →</a></sub>
 
 ---
 
 ### Currently Working On
 
 <!-- CURRENTLY_WORKING:START -->
+- **[matching-engine](https://github.com/Akinmoldun/matching-engine)** `C++` — Price-time priority limit order book in C++ with benchmarks and correctness tests. Integer…
 - **[drone-sim](https://github.com/Akinmoldun/drone-sim)** `Rust` — Drone flight simulator in Rust: sensor fusion (complementary + EKF), signed UDP telemetry…
 - **[binary-triage](https://github.com/Akinmoldun/binary-triage)** `Python` — Static triage tool for PE (Windows) and ELF (Linux) binaries: imports, strings/IOCs…
-- **[snatcher-sega-cd-save-format](https://github.com/Akinmoldun/snatcher-sega-cd-save-format)** `Python` — Reverse-engineered parser, packer, diff, and inspection tools for Snatcher (Sega CD)…
 <!-- CURRENTLY_WORKING:END -->
 
 ---

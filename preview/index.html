@@ -359,20 +359,16 @@
       <div class="card-body">
         <ul class="notes-list">
           <li>
-            <strong>Automatic updates (every 15 minutes)</strong>
-            <p><code>scripts/update-profile.mjs</code> runs via <code>.github/workflows/grs.yml</code> to refresh <code>profile/top-langs.svg</code> (balanced by size and repo count, code only) and the <em>Currently Working On</em> list in <code>README.md</code> (up to 3 active public repos pushed in the last 30 days). In this preview, click <em>Sync GitHub</em> to pull new repos immediately.</p>
+            <strong>Automatic updates (every 5 minutes max on GitHub)</strong>
+            <p>GitHub Actions no longer depends on <code>PAT_TOKEN</code> or the failing third-party stats action—<code>scripts/update-profile.mjs</code> now updates <code>README.md</code>, <code>profile/top-langs.svg</code> (top 10 code languages, excluding this profile repo and CMake), and <code>profile/stats.svg</code> using the built-in <code>GITHUB_TOKEN</code>. Note: GitHub does not support 1-second crons; <code>*/5 * * * *</code> is the fastest schedule GitHub allows (and GitHub may still delay scheduled runs under load). Use <em>Actions → Run workflow</em> for an instant update.</p>
           </li>
           <li>
             <strong>Removing a repo from Currently Working On</strong>
             <p>Delete it, archive it, stop pushing for 30 days, or add the GitHub topic <code>done</code> (or <code>wip-hide</code>). It will disappear automatically on the next run.</p>
           </li>
           <li>
-            <strong>Refreshing your stats card</strong>
-            <p>Once pushed to GitHub, trigger <em>Update Profile README</em> in the Actions tab once to regenerate <code>profile/stats.svg</code> with <code>include_all_commits=true</code> and <code>hide_rank=true</code>.</p>
-          </li>
-          <li>
             <strong>Selected Projects</strong>
-            <p>Your 2×2 grid (<code>LedgerX</code>, <code>EdgeSync</code>, <code>archer-c7-teardown</code>, <code>crackme</code>) stays locked and is never overwritten by the updater.</p>
+            <p>Your 2×2 grid (<code>LedgerX</code>, <code>EdgeSync</code>, <code>archer-c7-teardown</code>, <code>matching-engine</code>) stays locked and is never overwritten by the updater.</p>
           </li>
         </ul>
       </div>
